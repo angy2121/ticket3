@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+    <div class="card">
+        <h3>Discount</h3>
+
+        <input type="number" id="amount" placeholder="Compra"><br><br>
+        <label><input type="checkbox" id="coupon"> Cupón</label><br><br>
+
+        <button onclick="calcular()">Calcular</button>
+        <p id="res"></p>
+    </div>
+
+    <script>
+        function calcular() {
+            let amount = document.getElementById("amount").value;
+            let coupon = document.getElementById("coupon").checked;
+            let finalPrice = amount;
+
+            if (amount > 100) {
+                finalPrice = amount * 0.8;
+            } else if (amount > 50) {
+                finalPrice = amount * 0.9;
+            }
+
+            if (coupon) {
+                finalPrice = finalPrice * 0.95;
+            }
+
+            document.getElementById("res").innerText = "Final: $" + finalPrice;
+        }
+    </script>
+
+    <script src="js/index.js"></script>
+</body>
+
+</html>
